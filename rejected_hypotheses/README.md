@@ -34,10 +34,14 @@ The surviving result (see the top-level README). It is immune to the leakage tha
 measurements. Pre-registered, significant in three independent cohorts, with concordant
 preferred phase.
 
-### Excluded cohort (data-quality)
+### A note on coordinate conventions (SUGP1 / pan-cancer)
 
-A fourth candidate replication cohort (SUGP1 loss study, 2025) was **excluded during
-development**, not because it was null, but because only ~50% of its extracted acceptor
-positions carried the obligatory AG dinucleotide (vs ~100% for the three included cohorts),
-indicating a coordinate-convention mismatch we could not resolve. Its branch-point distances
-would therefore be unreliable.
+Two of the five cohorts (SUGP1 2025; pan-cancer 2026) initially failed the AG-integrity
+check (~50–74% AG) when their *alternative-junction* coordinate columns were used. Parsing
+the authoritative *event-id* field instead (DeBoever's coordinate convention) restores 100%
+AG, and both are included as semi-independent cohorts (events disjoint from the discovery
+catalog). They are individually underpowered — SUGP1 p ≈ 0.06; pan-cancer p ≈ 0.25, the
+latter pooling two SF3B1 hotspots (R625 and K700) across TCGA/ICGC — but both prefer the
+same helical face as the three powered cohorts, and they strengthen the cross-cohort phase-
+concordance test. Nothing was dropped for being null; the AG-integrity check is a validity
+filter, not an effect-related selection.

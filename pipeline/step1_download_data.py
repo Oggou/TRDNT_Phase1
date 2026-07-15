@@ -60,14 +60,27 @@ def figshare():
         print("  figshare: file_s01.tsv")
 
 
-def europepmc(pmcid, want):
+def europepmc(pmcid, want, save_as=None):
     """Download `want` (a filename) from a PMC supplementary zip."""
-    out = os.path.join(DATA, want)
+    out = os.path.join(DATA, save_as or want)
     if os.path.exists(out):
         return
     r = requests.get(EUROPEPMC.format(pmcid), headers=UA, timeout=180)
     z = zipfile.ZipFile(io.BytesIO(r.content))
     with z.open(want) as fh:
+        open(out, "wb").write(fh.read())
+    print(f"  {pmcid}: {save_as or want}")
+
+
+def europepmc_nested(pmcid, inner_zip, want):
+    """Download `want` from a zip nested inside a PMC supplementary zip."""
+    out = os.path.join(DATA, want)
+    if os.path.exists(out):
+        return
+    r = requests.get(EUROPEPMC.format(pmcid), headers=UA, timeout=300)
+    outer = zipfile.ZipFile(io.BytesIO(r.content))
+    inner = zipfile.ZipFile(io.BytesIO(outer.read(inner_zip)))
+    with inner.open(want) as fh:
         open(out, "wb").write(fh.read())
     print(f"  {pmcid}: {want}")
 
@@ -75,8 +88,12 @@ def europepmc(pmcid, want):
 def main():
     print("Downloading public data into", DATA)
     figshare()
-    europepmc("PMC11870503", "media-1.xlsx")           # 2025 cohort (rMATS A3SS)
-    europepmc("PMC4743009", "ncomms10615-s2.xlsx")     # Alsafadi 2016 cohort
+    europepmc("PMC11870503", "media-1.xlsx")                    # 2025 cohort (rMATS A3SS)
+    europepmc("PMC4743009", "ncomms10615-s2.xlsx")             # Alsafadi 2016 cohort
+    europepmc("PMC12434867", "NIHMS2107270-supplement-13.xlsx",
+              save_as="sugp1_table_s5.xlsx")                    # SUGP1 2025 cohort
+    europepmc_nested("PMC13134632", "sciadv.adz8289_tables_s1_to_s8.zip",
+                     "adz8289_table_s2.xlsx")                   # pan-cancer 2026 cohort
     print("done.")
 
 
