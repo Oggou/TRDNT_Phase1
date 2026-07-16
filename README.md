@@ -40,8 +40,9 @@ and effect measures (dPSI vs Log2FC), all agreeing on the period and the helical
 
 The effect is real and reproducible but **modest** (phase coherence ≈ 0.16–0.19); the exact
 period is not pinned to single-nucleotide precision across cohorts. Two alternative hypotheses
-were tested and **rejected on our own controls** (a crystal-structure junction rule that was
-ribosomal pseudo-replication, and a degeneracy classifier that was definitional leakage);
+were tested and **rejected on our own controls** (a structural-periodicity rule for junction
+geometry that was ribosomal pseudo-replication, and a degeneracy classifier that was
+definitional leakage);
 see `rejected_hypotheses/`. Establishing the exact period, mechanism, and generality across
 spliceosome factors is a Phase II aim.
 
@@ -94,7 +95,7 @@ The process (including the two rejected hypotheses) is in [`docs/ANALYSIS_LOG.md
   predictor than SVM-BP — and getting the same result — shows the finding is not an artifact
   of one branch-point method.
 - **Coordinate integrity**: every included 3′ splice site is checked to carry the obligatory
-  AG dinucleotide (~100% in all three cohorts).
+  AG dinucleotide (~100% in all five cohorts).
 
 ## Data sources
 

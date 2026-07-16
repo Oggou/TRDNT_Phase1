@@ -40,8 +40,8 @@ The effect is **real and reproducible but modest** (phase coherence 0.06–0.19)
 correlational signal from predicted branch points; it is one contributor alongside
 branch-point strength, polypyrimidine tract, and distance — not "the" mechanism. What makes
 it credible is not the p-values but the audit trail: three hypotheses were tested, **two were
-rejected on our own controls** (a crystal-structure junction rule that turned out to be
-ribosomal pseudo-replication; a degeneracy classifier that turned out to be definitional
+rejected on our own controls** (a structural-periodicity rule for junction geometry that
+turned out to be ribosomal pseudo-replication; a degeneracy classifier that turned out to be definitional
 leakage — both in `rejected_hypotheses/`), and only the phase result survived pre-registration,
 a leakage audit, a specificity control, a branch-point-method control, and multi-cohort
 replication. Full limitations are in `docs/LIMITATIONS.md`; what is and isn't novel is in

@@ -32,8 +32,8 @@ Run: `python degeneracy_leakage_audit.py` (uses public DeBoever intron sequences
 
 The surviving result (see the top-level README). It is immune to the leakage that killed
 (2), because the SF3B1 effect (dPSI) and the branch-point-to-3′ss distance are independent
-measurements. Pre-registered, significant in three independent cohorts, with concordant
-preferred phase.
+measurements. Pre-registered, individually significant in three independent cohorts and
+concordant in preferred phase across all five.
 
 ### A note on coordinate conventions (SUGP1 / pan-cancer)
 
