@@ -4,15 +4,16 @@ Part of the analytical record. Three hypotheses were tested; two were rejected o
 own controls before the third was accepted. Documenting the rejections is deliberate —
 it is what makes the surviving result trustworthy.
 
-### 1. "Tight vs loose junction" crystal-geometry rule — REJECTED (pseudo-replication)
+### 1. Structural-periodicity rule for junction geometry — REJECTED (pseudo-replication)
 
-Claim: a loop-length signature (1,4,7) yields deterministic RNA junction geometry across
-"18 independent crystal structures." Reality: those 18 PDB entries are homologous copies
-of a single conserved large-subunit ribosomal RNA junction (mostly one *Chaetomium
-thermophilum* pre-60S cryo-EM series). The tiny angular variance reflects cryo-EM
-reproducibility on one molecule; effective sample size ≈ 1. The general "phase
-commensurability of loop lengths" rule showed **no** effect on angular variance when
-tested across non-homologous RNAs (p ≈ 0.65).
+Hypothesis: the inter-helical angle at an RNA junction is constrained by the length of the
+connecting segment, so cancer splice sites might sit in a distinct geometric regime. The
+apparent support was a set of "18 independent structures" with strikingly low angular
+variance. On inspection, all 18 PDB entries are homologous copies of a single conserved
+large-subunit ribosomal RNA junction (mostly one *Chaetomium thermophilum* pre-60S cryo-EM
+series). The low variance reflects cryo-EM reproducibility on one molecule; effective sample
+size ≈ 1, not 18. Tested across non-homologous RNAs, connecting-segment length had **no**
+effect on angular variance (p ≈ 0.65).
 
 Run: `python ribosome_pseudoreplication.py` (queries RCSB for the 18 PDB IDs).
 

@@ -6,21 +6,21 @@ the problems, not a reviewer. That audit trail is the main reason to trust the s
 
 ## Starting point
 
-The initial goal was to test a hypothesis carried over from earlier work: that a loop-length
-"signature" produces deterministic RNA junction geometry ("tight" vs "loose" junctions), and
-that cancer splice sites would fall in the "loose" class. We set out to test this on SF3B1
-K700E cryptic 3′ splice sites (the most tractable, best-catalogued spliceosome-mutant system).
+The initial goal was to test a structural hypothesis derived from observations during prior
+ML-competition work on RNA structure prediction: that the inter-helical angle at an RNA junction
+is constrained by the length of the connecting segment, and that cancer splice sites might sit in
+a distinct geometric regime. We set out to test this on SF3B1 K700E cryptic 3′ splice sites (the
+most tractable, best-catalogued spliceosome-mutant system).
 
-## Hypothesis 1 — REJECTED: "tight vs loose junction" geometry rule
+## Hypothesis 1 — REJECTED: structural-periodicity rule for junction geometry
 
-We reproduced the prior claim's central example: a (1,4,7) loop-length signature with very low
-inter-helical angular variance across "18 independent crystal structures." Checking what those
-18 PDB entries actually are, **all 18 are large-subunit ribosomal RNA** — mostly one
-*Chaetomium thermophilum* pre-60S cryo-EM series. They are homologous copies of a single
-conserved junction; the low variance is cryo-EM reproducibility on one molecule, not a
-topological rule (effective n ≈ 1, not 18). Tested as a general rule across non-homologous
-RNAs, loop-length "phase commensurability" had no effect on angular variance (p ≈ 0.65).
-**Killed.** (Reproduce: `rejected_hypotheses/ribosome_pseudoreplication.py`.)
+We examined our earlier analysis's central example: a set of "18 independent structures" whose
+junction angle showed very low variance. Checking what those 18 PDB entries actually are,
+**all 18 are large-subunit ribosomal RNA** — mostly one *Chaetomium thermophilum* pre-60S
+cryo-EM series. They are homologous copies of a single conserved junction; the low variance is
+cryo-EM reproducibility on one molecule, not a general rule (effective n ≈ 1, not 18). Tested
+across non-homologous RNAs, connecting-segment length had no effect on angular variance
+(p ≈ 0.65). **Rejected.** (Reproduce: `rejected_hypotheses/ribosome_pseudoreplication.py`.)
 
 ## Data foundation (all public)
 
@@ -38,7 +38,7 @@ competing AGs). A classifier appeared to separate the classes well (cross-valida
 — but this was **definitional leakage**: "sensitive" introns are defined by carrying an
 activatable cryptic AG 10–30 nt upstream, which sits inside the scan window. Removing the
 cryptic zone collapsed the signal (AG count inside AUC ≈ 0.82; outside ≈ 0.48), and a
-within-cohort dose-response of degeneracy against actual cryptic usage was null. **Killed.**
+within-cohort dose-response of degeneracy against actual cryptic usage was null. **Rejected.**
 (Reproduce: `rejected_hypotheses/degeneracy_leakage_audit.py`.)
 
 ## Hypothesis 3 — SURVIVED: helical phase of the branch-point distance
